@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deax — Campus Reuse Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="dark">
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <a href="/"><div class="logo">Deax</div><div class="subtitle">Campus Reuse Hub</div></a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/add" class="btn small">+ Add Item</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Buy & Sell College Essentials — Fast, Affordable, Local</h1>
+        <p class="lead">Buy and sell used college essentials at affordable prices.</p>
+        <div class="hero-ctas">
+          <a href="/add" class="btn primary large">List an Item</a>
+          <a href="#items" class="btn ghost large">Browse Items</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-cards">
+          <div class="hc" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="hc" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="hc" style="background-image:url('https://images.unsplash.com/photo-1526318472351-c75fcf0700b9?auto=format&fit=crop&w=1200&q=80')"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="container controls">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search items, e.g., drafter, book, scale..." />
+      <select id="filterPrice" title="Filter by price">
+        <option value="">Filter: Any price</option>
+        <option value="under200">Under ₹200</option>
+        <option value="200to500">₹200 - ₹500</option>
+        <option value="over500">Over ₹500</option>
+      </select>
+    </div>
+    <div class="stats">
+      <span class="muted">Showing <strong id="countItems">{{ items|length }}</strong> items</span>
+    </div>
+  </section>
+
+  <!-- ITEMS GRID -->
+  <main id="items" class="container">
+    <section class="grid" id="itemsGrid">
+      {% if not items %}
+        <div class="empty">No items yet. Be the first to add something!</div>
+      {% endif %}
+      {% for item in items %}
+      <article class="card" data-name="{{ item[1]|lower }}" data-desc="{{ item[3]|lower }}" data-price="{{ item[2] }}">
+        <a href="/item/{{ item[0] }}" class="card-media">
+          {% if item[5] %}
+            <img src="/static/{{ item[5] }}" alt="{{ item[1] }}">
+          {% else %}
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=80" alt="no image">
+          {% endif %}
+          <div class="price-tag">₹{{ item[2] }}</div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="/item/{{ item[0] }}">{{ item[1] }}</a></h3>
+          <p class="card-desc">{{ item[3][:120] }}{% if item[3]|length > 120 %}...{% endif %}</p>
+          <div class="card-meta">
+            <span class="muted">Contact: {{ item[4] }}</span>
+            <a href="/item/{{ item[0] }}" class="btn small">View</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about" class="container about">
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>About Deax</h2>
+        <p class="muted">Deax — Campus Reuse Hub is a student-run marketplace built to make college essentials affordable and sustainable. List your used books, drafters, calculators, and more — connect with local buyers and give items a second life.</p>
+        <ul class="bullets">
+          <li>Student verified listings</li>
+          <li>Image-backed posts</li>
+          <li>Simple and fast listing process</li>
+        </ul>
+      </div>
+      <div class="about-right">
+        <div class="about-card">
+          <h3>Why reuse?</h3>
+          <p class="muted">Save money, reduce waste, and help your peers — reuse is the smarter way to shop on campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Deax</h3>
+        <p class="muted">Buy and sell used college essentials at affordable prices.</p>
+        <p class="muted small">Made by <strong>Rutuja Sarpe</strong></p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <nav class="fnav">
+          <a href="/">Home</a>
+          <a href="/add">Add Item</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="muted">Email: <a href="mailto:rutujasarpe@example.com">rutujasarpe@example.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="muted">© {{ config.get('APP_NAME', 'Deax') }} — All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script>
+    // Live search & filter
+    const searchInput = document.getElementById('searchInput');
+    const filterPrice = document.getElementById('filterPrice');
+    const grid = document.getElementById('itemsGrid');
+    const countEl = document.getElementById('countItems');
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const priceFilter = filterPrice.value;
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      let visible = 0;
+      cards.forEach(card => {
+        const name = card.dataset.name || '';
+        const desc = card.dataset.desc || '';
+        const price = parseFloat(card.dataset.price) || 0;
+        // search
+        const matchesSearch = !q || name.includes(q) || desc.includes(q);
+        // price filter check
+        let matchesPrice = true;
+        if (priceFilter === 'under200') matchesPrice = price < 200;
+        if (priceFilter === '200to500') matchesPrice = price >= 200 && price <= 500;
+        if (priceFilter === 'over500') matchesPrice = price > 500;
+        if (matchesSearch && matchesPrice) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      countEl.textContent = visible;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    filterPrice.addEventListener('change', applyFilters);
+    window.addEventListener('load', applyFilters);
+  </script>
+</body>
+</html>

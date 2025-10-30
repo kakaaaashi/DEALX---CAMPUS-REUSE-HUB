@@ -1,0 +1,113 @@
+/* static/style.css — Dark Modern theme for Deax (final) */
+
+:root{
+  --bg:#0b0f14;
+  --panel:#0f1419;
+  --muted:#9aa3ad;
+  --accent:#6ee7b7;
+  --accent-2:#5ee0ff;
+  --card:#0f1419;
+  --glass: rgba(255,255,255,0.04);
+  --radius:12px;
+  --max:1200px;
+  --shadow: 0 14px 40px rgba(2,6,23,0.7);
+  --glass-border: rgba(255,255,255,0.05);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#05070a 0%, #081017 70%);color:#e6eef6}
+.container{max-width:var(--max);margin:0 auto;padding:24px}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter: blur(8px);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  padding:10px 0;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.brand a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo{font-weight:900;font-size:22px;letter-spacing:0.6px;color:var(--accent)}
+.subtitle{font-size:12px;color:var(--muted);margin-top:-3px}
+
+/* NAV LINKS */
+.nav-links{display:flex;gap:12px;align-items:center}
+.nav-links a{color:#dbeafe;text-decoration:none;padding:8px 12px;border-radius:10px}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);font-weight:600}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06121a;border:none;box-shadow:0 8px 24px rgba(20,40,32,0.14)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+/* HERO */
+.hero{padding:56px 0 70px;position:relative;overflow:hidden;border-radius:14px}
+.hero-overlay{position:absolute;inset:0;background-image:linear-gradient(135deg, rgba(6,14,23,0.6), rgba(3,6,10,0.25));pointer-events:none;border-radius:14px}
+.hero-inner{display:flex;gap:36px;align-items:center}
+.hero-text{flex:1;color:#eaf7f0;z-index:2}
+.hero h1{font-size:40px;margin:0 0 12px;line-height:1.04}
+.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+.hero-ctas{display:flex;gap:12px}
+.hero-visual{width:380px}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc{height:160px;background-size:cover;background-position:center;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+
+/* CONTROLS */
+.controls{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;margin-top:16px}
+.search-wrap{display:flex;gap:12px;align-items:center;width:100%}
+.search-wrap input[type=search]{flex:1;padding:12px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);color:#e6eef6}
+.search-wrap select{padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;padding:18px 0}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.7);transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(2,6,23,0.8)}
+.card-media{display:block;position:relative;overflow:hidden}
+.card-media img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.price-tag{position:absolute;right:14px;top:14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021018;padding:10px 12px;border-radius:12px;font-weight:800;box-shadow:0 8px 24px rgba(16,32,28,0.12)}
+.card-body{padding:14px 16px}
+.card-title{margin:0 0 8px;font-size:18px}
+.card-desc{color:var(--muted);font-size:14px;margin:0 0 12px;min-height:52px}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* ABOUT */
+.about{padding:28px 20px;margin-top:18px}
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:22px}
+.about-left h2{margin-top:0}
+.bullets{list-style:disc;margin-left:18px;color:var(--muted)}
+
+/* DETAIL */
+.detail-card{display:flex;gap:22px;align-items:flex-start;margin:18px 0}
+.detail-media{flex:1}
+.detail-img{width:100%;border-radius:12px;object-fit:cover}
+.detail-info{flex:1}
+.price.large{font-size:28px;color:var(--accent);margin:8px 0}
+
+/* FORM */
+.form-wrap{padding:10px 0}
+.form-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+form label{display:block;margin-top:8px;color:var(--muted);font-weight:600;font-size:13px}
+input[type=text], textarea, input[type=file], input[type=search], select{width:100%;padding:12px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#eaf7f0}
+.form-actions{display:flex;gap:12px;margin-top:14px}
+
+/* FOOTER */
+.site-footer{padding:30px 20px;margin-top:30px;border-top:1px solid rgba(255,255,255,0.03)}
+.footer-grid{display:flex;justify-content:space-between;gap:20px}
+.fnav a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}
+.footer-bottom{text-align:center;padding:12px;border-top:1px solid rgba(255,255,255,0.02);margin-top:20px;color:var(--muted)}
+
+/* Utilities */
+.muted{color:var(--muted)}
+.small{max-width:1000px;margin:0 auto}
+.empty{padding:30px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);text-align:center;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{flex-direction:column-reverse}
+  .hero-visual{width:100%}
+  .about-grid{grid-template-columns:1fr}
+  .detail-card{flex-direction:column}
+  .nav-links{display:none}
+  .nav-inner{justify-content:space-between}
+}

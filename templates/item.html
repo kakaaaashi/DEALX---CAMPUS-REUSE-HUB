@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ item[1] }} — Deax</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="dark">
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><a href="/"><div class="logo">Deax</div></a></div>
+      <nav class="nav-links"><a href="/">Home</a><a href="/add" class="btn small primary">+ Add Item</a></nav>
+    </div>
+  </header>
+
+  <main class="container small">
+    <a href="/" class="back-link">← Back to listings</a>
+
+    <div class="detail-card">
+      <div class="detail-media">
+        {% if item[5] %}
+          <img src="/static/{{ item[5] }}" alt="{{ item[1] }}" class="detail-img">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=60" class="detail-img">
+        {% endif %}
+      </div>
+      <div class="detail-info">
+        <h1>{{ item[1] }}</h1>
+        <p class="price large">₹{{ item[2] }}</p>
+        <p><strong>Description</strong></p>
+        <p class="muted">{{ item[3] }}</p>
+
+        <div class="contact-card">
+          <p><strong>Contact</strong></p>
+          <p><a href="tel:{{ item[4] }}">{{ item[4] }}</a></p>
+          <a href="mailto:{{ item[4] }}" class="btn primary">Email Seller</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container"><p class="muted">Made by Rutuja Sarpe — Deax</p></div>
+  </footer>
+</body>
+</html>
